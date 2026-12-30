@@ -152,6 +152,12 @@ Unit tests in [`PrescriptionMatcherTest.kt`](app/src/test/java/com/pharmalens/ap
 
 ---
 
+## Developer
+
+Developed and maintained by **SHAWIN_KAWYANATH** ([@Shawinsk](https://github.com/Shawinsk)).
+
+---
+
 ## License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
