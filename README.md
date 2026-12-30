@@ -10,10 +10,15 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-1B593E?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-073E38?style=for-the-badge&logo=jetpackcompose&logoColor=C8EF9D)](https://developer.android.com/jetpack/compose)
 [![Room DB](https://img.shields.io/badge/Storage-Room%20SQLite-183A33?style=for-the-badge)](https://developer.android.com/training/data-storage/room)
-[![Gemini AI](https://img.shields.io/badge/AI%20Vision-Gemini%202.5%20Flash-536960?style=for-the-badge)](https://ai.google.dev)
+[![Gemini AI](https://img.shields.io/badge/AI%20Vision-Gemini%203.5%20Flash--Lite-536960?style=for-the-badge)](https://ai.google.dev)
+[![Status](https://img.shields.io/badge/Status-In%20Development-D97706?style=for-the-badge)](https://github.com/Shawinsk/PhamaLens)
 [![License: MIT](https://img.shields.io/badge/License-MIT-C8EF9D?style=for-the-badge&labelColor=073E38)](LICENSE)
 
 </div>
+
+> [!NOTE]
+> **Development Status & Demo Data:**
+> This application is **currently under active development** (preview release `v1.0.0`). It includes **built-in demo data** (sample pharmacy inventory and sample prescriptions seeded into the local Room database) for testing and demonstration purposes. It does not ship with any live remote database credentials or API keys.
 
 ---
 
@@ -28,13 +33,13 @@
 | Feature | Description |
 | :--- | :--- |
 | **Prescription Desk & Counter Queue** | Prioritized queue showing patient name, prescriber/doctor, clinic, date, line count, and status (`New prescription`, `In review`, `Needs clarification`, `Issued`). |
-| **CameraX & Gemini Vision Intake** | Photograph prescriptions via CameraX or pick from Gallery. When configured with a Gemini API key, `gemini-2.5-flash` extracts doctor details and every medication line in top-to-bottom order without guessing smudged strengths. |
+| **CameraX & Gemini Vision Intake** | Photograph prescriptions via CameraX or pick from Gallery. When configured with a Gemini API key, `gemini-3.5-flash-lite` (with automatic model fallback) extracts doctor details and every medication line in top-to-bottom order without guessing smudged strengths. |
 | **Manual Multi-Medicine Entry** | Full offline manual entry form supporting patient age, doctor name, date, and ordered multi-medicine clinical fields (`Dose`, `Direction`, `Duration`, `Meal Type`, `Daily / EOD / SOS`). |
 | **Smart Duplicate Detection** | Alerts *"Prescription already in database"* **only when Patient + Date + Medicine list all match** — ensuring the same medicine list prescribed by a doctor to a *different* patient on the same date is never falsely blocked. |
 | **Clinical Dispensing Table** | Structured table view displaying Doctor, Clinic, Date, Age, Dosage Form, Drug Name, Strength, Dose, Direction, Duration, Quantity, Meal Type, and `D (Daily)` / `EOD` / `SOS` flags. |
 | **Bilingual Medicine Cover Preview** | Real-time dispensing envelope preview (English + Sinhala) showing `Morning (උදේ)`, `Afternoon (දවල්)`, `Evening (සවස)`, `Night (රාත්‍රී)`, `Before / After / With Meals (කෑමට පෙර / පසු / සමඟ)`, `Daily / EOD / If Necessary`, and `At a time / Every __ Hour` with inline cover editing. |
 | **Pharmacy Medicine & Stock Manager** | Add new medicines, edit pack details (`Name`, `Strength`, `Form`, `Rack`, `Shelf`, `Stock`, `Batch`, `Expiry`), search inventory, adjust quantities, and hear shelf locations aloud via Android **Text-to-Speech (TTS)**. |
-| **Accountable Issue & Audit Log** | Inventory quantities are deducted atomically **only** when the pharmacist confirms **Confirm issue**. Includes local audit logging and optional **Supabase** RPC synchronization. |
+| **Accountable Issue & Audit Log** | Inventory quantities are deducted atomically **only** when the pharmacist confirms **Confirm issue**, with local Room audit logging. |
 
 ---
 
@@ -61,7 +66,7 @@ flowchart LR
 - **Local Persistence**: Room `2.8.5` (with KSP `2.3.14`) + `SharedPreferences`
 - **Camera & Voice**: CameraX `1.7.0`, Android `TextToSpeech`
 - **Networking & Serialization**: OkHttp `5.5.1`, `kotlinx-serialization-json` `1.13.0`
-- **Optional Integrations**: Gemini Vision API (`gemini-2.5-flash`) & Supabase PostgREST RPC (`commit_pharmalens_issue`)
+- **Optional Integrations**: Gemini Vision API (`gemini-3.5-flash-lite`) via user-supplied API key in Settings
 
 ---
 
@@ -78,8 +83,7 @@ app/src/main/java/com/pharmalens/app/
 │   │   └── entity/Entities.kt             # Inventory, Prescription, Line & IssueRecord entities
 │   ├── model/DomainModels.kt              # AI schema models, enums & summaries
 │   ├── remote/
-│   │   ├── GeminiPrescriptionReader.kt    # Structured Gemini Vision prescription extractor
-│   │   └── SupabaseSyncClient.kt          # Optional Supabase sync client
+│   │   └── GeminiPrescriptionReader.kt    # Structured Gemini Vision prescription extractor
 │   └── repository/PharmaLensRepository.kt # Central data & duplicate-intake coordinator
 ├── ui/
 │   ├── components/
@@ -119,11 +123,9 @@ app/src/main/java/com/pharmalens/app/
    adb shell am start -n com.pharmalens.app/.MainActivity
    ```
 
-### Optional AI & Cloud Configuration
-Everything works **100% offline** out of the box using the local Room database and manual/demo workflows. To enable live camera OCR or remote sync:
-- Open **Settings (gear icon)** inside the app and enter:
-  - **Gemini API Key** (enables live prescription image reading via `gemini-2.5-flash`)
-  - **Supabase Project URL & Anon Key** (optional shared counter sync)
+### Optional AI Configuration
+Everything works **100% offline** out of the box using the local Room database, built-in demo data, and manual workflows. To enable live camera OCR:
+- Open **Settings (gear icon)** inside the app and enter your **Gemini API Key** (enables live prescription image reading via `gemini-3.5-flash-lite`).
 - Do **not** commit real API keys into `app/build.gradle.kts` or version control.
 
 ---
