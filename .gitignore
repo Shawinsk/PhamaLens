@@ -1,0 +1,26 @@
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+build/
+app/build/
+**/build/
+
+# Local SDK & environment config
+local.properties
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+captures/
+.navigation/
+.cxx/
+
+# Generated temp/export directories
+output/
+tmp/
+
+# OS & Log files
+.DS_Store
+Thumbs.db
+*.log
+*.hprof
