@@ -18,7 +18,6 @@ import com.pharmalens.app.data.model.PrescriptionPriority
 import com.pharmalens.app.data.model.PrescriptionStatus
 import com.pharmalens.app.data.model.StockDeduction
 import com.pharmalens.app.data.remote.GeminiPrescriptionReader
-import com.pharmalens.app.data.remote.SupabaseSyncClient
 import com.pharmalens.app.util.PrescriptionMatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.encodeToString
@@ -41,14 +40,12 @@ sealed interface PrescriptionIntakeResult {
 
 /**
  * Central repository coordinating local Room persistence, AI prescription reading,
- * duplicate detection (same patient + same date + same medicines), pharmacy inventory,
- * and optional Supabase synchronization.
+ * duplicate detection (same patient + same date + same medicines), and pharmacy inventory.
  */
 class PharmaLensRepository(
     private val dao: PharmaLensDao,
     private val preferences: AppPreferences,
-    private val geminiReader: GeminiPrescriptionReader = GeminiPrescriptionReader(),
-    private val supabaseSync: SupabaseSyncClient = SupabaseSyncClient()
+    private val geminiReader: GeminiPrescriptionReader = GeminiPrescriptionReader()
 ) {
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -193,20 +190,6 @@ class PharmaLensRepository(
             record = record
         )
 
-        val settings = preferences.settings.value
-        if (settings.isSupabaseConfigured) {
-            val syncResult = supabaseSync.syncIssueCommit(
-                supabaseUrl = settings.supabaseUrl,
-                anonKey = settings.supabaseAnonKey,
-                record = record,
-                deductions = deductions
-            )
-            if (syncResult.isSuccess) {
-                dao.markIssueRecordSynced(record.id)
-                return record.copy(syncedToRemote = true)
-            }
-        }
-
         return record
     }
 
@@ -308,9 +291,6 @@ class PharmaLensRepository(
         dao.insertPrescriptionWithLines(rx, matchedLines)
         return rxId
     }
-
-    suspend fun testSupabaseConnection(url: String, key: String): Result<Boolean> =
-        supabaseSync.pingConnection(url, key)
 
     fun decodeDeductions(jsonText: String): List<StockDeduction> =
         runCatching { json.decodeFromString<List<StockDeduction>>(jsonText) }.getOrDefault(emptyList())

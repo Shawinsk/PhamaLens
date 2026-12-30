@@ -55,6 +55,10 @@ interface PharmaLensDao {
     @Query("SELECT * FROM prescriptions WHERE id = :prescriptionId LIMIT 1")
     fun observePrescriptionById(prescriptionId: String): Flow<PrescriptionWithLines?>
 
+    @Transaction
+    @Query("SELECT * FROM prescriptions WHERE id = :prescriptionId LIMIT 1")
+    suspend fun getPrescriptionByIdSnapshot(prescriptionId: String): PrescriptionWithLines?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertPrescriptions(prescriptions: List<PrescriptionEntity>)
 
@@ -121,6 +125,9 @@ interface PharmaLensDao {
 
     @Query("SELECT * FROM issue_records ORDER BY createdAtMillis DESC")
     fun observeIssueRecords(): Flow<List<IssueRecordEntity>>
+
+    @Query("SELECT * FROM issue_records ORDER BY createdAtMillis DESC")
+    suspend fun getAllIssueRecordsSnapshot(): List<IssueRecordEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertIssueRecord(record: IssueRecordEntity)

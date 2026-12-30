@@ -449,10 +449,10 @@ private data class DraftLine(
     val strength: String = "",
     val form: String = "Tablet",
     val doseText: String = "",
-    val direction: String = "tds",
-    val duration: String = "5 days",
-    val qty: String = "30",
-    val mealType: String = "After meal",
+    val direction: String = "",
+    val duration: String = "",
+    val qty: String = "",
+    val mealType: String = "",
     val scheduleType: String = "DAILY",
     val isUnclear: Boolean = false
 )
@@ -483,14 +483,14 @@ private fun ManualPrescriptionForm(
     val draftLines = remember {
         mutableStateListOf(
             DraftLine(
-                medicineName = "Paracetamol",
-                strength = "500 mg",
+                medicineName = "",
+                strength = "",
                 form = "Tablet",
-                doseText = "1g",
-                direction = "tds",
-                duration = "5 days",
-                qty = "30",
-                mealType = "After meal"
+                doseText = "",
+                direction = "",
+                duration = "",
+                qty = "",
+                mealType = ""
             )
         )
     }

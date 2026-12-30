@@ -3,6 +3,7 @@ package com.pharmalens.app.data.remote
 import android.util.Base64
 import com.pharmalens.app.data.model.AiParsedPrescription
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -39,7 +40,7 @@ class GeminiPrescriptionReader(
     suspend fun parsePrescriptionImage(
         imageFile: File,
         apiKey: String,
-        model: String = "gemini-2.5-flash"
+        model: String = DEFAULT_MODEL
     ): Result<AiParsedPrescription> = withContext(Dispatchers.IO) {
         if (apiKey.isBlank()) {
             return@withContext Result.failure(IllegalStateException("Gemini API key is not configured."))
@@ -49,26 +50,70 @@ class GeminiPrescriptionReader(
         }
 
         runCatching {
-            val base64Image = Base64.encodeToString(imageFile.readBytes(), Base64.NO_WRAP)
-            val requestPayload = buildRequestBody(base64Image)
-            val url = "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey"
+            val imageBytes = imageFile.readBytes()
+            val mimeType = detectImageMimeType(imageBytes)
+            val base64Image = Base64.encodeToString(imageBytes, Base64.NO_WRAP)
+            val requestPayload = buildRequestBody(base64Image, mimeType)
 
-            val request = Request.Builder()
-                .url(url)
-                .post(requestPayload.toString().toRequestBody("application/json".toMediaType()))
-                .build()
+            val candidateModels = listOf(
+                model,
+                "gemini-3.6-flash",
+                "gemini-3.1-flash-lite",
+                "gemini-2.5-flash-lite"
+            ).distinct()
+            var lastError: String? = null
 
-            client.newCall(request).execute().use { response ->
-                val rawBody = response.body.string()
-                if (!response.isSuccessful) {
-                    error("Gemini API error (${response.code}): ${rawBody.take(240)}")
+            for (candidate in candidateModels) {
+                val url = "https://generativelanguage.googleapis.com/v1beta/models/$candidate:generateContent?key=$apiKey"
+
+                // Retry once on transient overload (503/429/5xx), then fall back to next model.
+                for (attempt in 1..2) {
+                    val request = Request.Builder()
+                        .url(url)
+                        .post(requestPayload.toString().toRequestBody("application/json".toMediaType()))
+                        .build()
+
+                    val retryAfterError = client.newCall(request).execute().use { response ->
+                        val rawBody = response.body.string()
+                        if (response.isSuccessful) {
+                            val root = json.parseToJsonElement(rawBody).jsonObject
+                            val textPayload = extractCandidateText(root)
+                                ?: error("Gemini returned no structured prescription text.")
+                            return@runCatching json.decodeFromString(AiParsedPrescription.serializer(), textPayload)
+                        }
+                        val errMsg = "Gemini API error (${response.code}): ${rawBody.take(240)}"
+                        lastError = errMsg
+                        when (response.code) {
+                            404 -> false // Model unavailable; skip directly to next fallback model
+                            429, 500, 502, 503, 504 -> true // Transient overload; retry then fallback
+                            else -> error(errMsg) // Auth / bad request: fail fast
+                        }
+                    }
+
+                    if (!retryAfterError) break
+                    if (attempt == 1) delay(1_200L)
                 }
-                val root = json.parseToJsonElement(rawBody).jsonObject
-                val textPayload = extractCandidateText(root)
-                    ?: error("Gemini returned no structured prescription text.")
-                json.decodeFromString(AiParsedPrescription.serializer(), textPayload)
             }
+            error(lastError ?: "Gemini API request failed.")
         }
+    }
+
+    private fun detectImageMimeType(bytes: ByteArray): String = when {
+        bytes.size >= 8 &&
+            bytes[0] == 0x89.toByte() &&
+            bytes[1] == 0x50.toByte() &&
+            bytes[2] == 0x4E.toByte() &&
+            bytes[3] == 0x47.toByte() -> "image/png"
+        bytes.size >= 12 &&
+            bytes[0] == 'R'.code.toByte() &&
+            bytes[1] == 'I'.code.toByte() &&
+            bytes[2] == 'F'.code.toByte() &&
+            bytes[3] == 'F'.code.toByte() &&
+            bytes[8] == 'W'.code.toByte() &&
+            bytes[9] == 'E'.code.toByte() &&
+            bytes[10] == 'B'.code.toByte() &&
+            bytes[11] == 'P'.code.toByte() -> "image/webp"
+        else -> "image/jpeg"
     }
 
     private fun extractCandidateText(root: JsonObject): String? {
@@ -79,7 +124,7 @@ class GeminiPrescriptionReader(
         return parts.firstOrNull()?.jsonObject?.get("text")?.jsonPrimitive?.content
     }
 
-    private fun buildRequestBody(base64Jpeg: String): JsonObject {
+    private fun buildRequestBody(base64Image: String, mimeType: String): JsonObject {
         val prompt = """
             You are a careful clinical pharmacy prescription reader.
             Extract the prescriber (doctorName), clinicName, patientName, patientAge, prescriptionDate (YYYY.MM.DD if written), and EVERY medication line from top to bottom in exact sequential order (lineOrder = 1, 2, 3...).
@@ -104,21 +149,27 @@ class GeminiPrescriptionReader(
         """.trimIndent()
 
         return buildJsonObject {
+            put("system_instruction", buildJsonObject {
+                put("parts", buildJsonArray {
+                    add(buildJsonObject {
+                        put("text", JsonPrimitive("Extract only what is visibly written on the prescription image as strict JSON matching the schema. Never substitute default medicines."))
+                    })
+                })
+            })
             put("contents", buildJsonArray {
                 add(buildJsonObject {
                     put("parts", buildJsonArray {
                         add(buildJsonObject { put("text", JsonPrimitive(prompt)) })
                         add(buildJsonObject {
                             put("inline_data", buildJsonObject {
-                                put("mime_type", JsonPrimitive("image/jpeg"))
-                                put("data", JsonPrimitive(base64Jpeg))
+                                put("mime_type", JsonPrimitive(mimeType))
+                                put("data", JsonPrimitive(base64Image))
                             })
                         })
                     })
                 })
             })
             put("generationConfig", buildJsonObject {
-                put("temperature", JsonPrimitive(0.1))
                 put("responseMimeType", JsonPrimitive("application/json"))
                 put("responseSchema", buildSchema())
             })
@@ -181,4 +232,8 @@ class GeminiPrescriptionReader(
 
     private fun stringProp() = buildJsonObject { put("type", JsonPrimitive("STRING")) }
     private fun intProp() = buildJsonObject { put("type", JsonPrimitive("INTEGER")) }
+
+    private companion object {
+        const val DEFAULT_MODEL = "gemini-3.5-flash-lite"
+    }
 }

@@ -82,7 +82,6 @@ fun PharmaLensAppRoot(
                 prescriptions = prescriptions,
                 soundEnabled = settings.soundEnabled,
                 isAiConfigured = settings.isGeminiConfigured,
-                isSupabaseConfigured = settings.isSupabaseConfigured,
                 onToggleSound = vm::toggleSound,
                 onOpenSettings = { showSettings = true },
                 onNewPrescription = {
@@ -242,7 +241,6 @@ fun PharmaLensAppRoot(
         SettingsBottomSheet(
             currentSettings = settings,
             onSave = vm::updateSettings,
-            onTestSupabase = vm::testSupabase,
             onResetDemoData = vm::resetDemoData,
             onDismiss = { showSettings = false }
         )

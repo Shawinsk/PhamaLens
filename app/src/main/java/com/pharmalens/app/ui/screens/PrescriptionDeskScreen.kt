@@ -56,7 +56,6 @@ fun PrescriptionDeskScreen(
     prescriptions: List<PrescriptionWithLines>,
     soundEnabled: Boolean,
     isAiConfigured: Boolean,
-    isSupabaseConfigured: Boolean,
     onToggleSound: () -> Unit,
     onOpenSettings: () -> Unit,
     onNewPrescription: () -> Unit,
@@ -149,9 +148,9 @@ fun PrescriptionDeskScreen(
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = if (isAiConfigured) {
-                                "Live AI reading active · ${if (isSupabaseConfigured) "Shared DB connected" else "Local counter DB"}"
+                                "Live AI reading active · Local counter DB"
                             } else {
-                                "Prototype mode · Tap Settings to connect Gemini AI & Supabase"
+                                "Prototype mode · Tap Settings to add Gemini AI key"
                             },
                             fontSize = 12.sp,
                             color = PharmaColors.LightSage

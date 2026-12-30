@@ -416,7 +416,7 @@ private fun CommittedReceiptView(
                     }
                 }
                 Text(
-                    text = "Recorded at ${record.timestampLabel} · ${if (record.syncedToRemote) "Synced to Supabase" else "Saved locally"}",
+                    text = "Recorded at ${record.timestampLabel} · Saved locally",
                     fontSize = 12.sp,
                     color = PharmaColors.MutedSage
                 )

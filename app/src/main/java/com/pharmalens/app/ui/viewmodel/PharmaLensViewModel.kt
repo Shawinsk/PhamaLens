@@ -90,16 +90,12 @@ class PharmaLensViewModel(application: Application) : AndroidViewModel(applicati
     fun updateSettings(
         pharmacistName: String,
         soundEnabled: Boolean,
-        geminiApiKey: String,
-        supabaseUrl: String,
-        supabaseAnonKey: String
+        geminiApiKey: String
     ) {
         preferences.updateSettings(
             pharmacistName = pharmacistName,
             soundEnabled = soundEnabled,
-            geminiApiKey = geminiApiKey,
-            supabaseUrl = supabaseUrl,
-            supabaseAnonKey = supabaseAnonKey
+            geminiApiKey = geminiApiKey
         )
     }
 
@@ -271,9 +267,6 @@ class PharmaLensViewModel(application: Application) : AndroidViewModel(applicati
     fun resetScanState() {
         _aiScanState.value = AiScanState.Idle
     }
-
-    suspend fun testSupabase(url: String, key: String): Result<Boolean> =
-        repository.testSupabaseConnection(url, key)
 
     override fun onCleared() {
         super.onCleared()
