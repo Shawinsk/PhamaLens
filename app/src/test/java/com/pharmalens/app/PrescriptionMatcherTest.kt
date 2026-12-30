@@ -192,20 +192,20 @@ class PrescriptionMatcherTest {
         val found = PrescriptionMatcher.findDuplicatePrescription(sameAll, "2026-12-30", existing)
         assertEquals("rx-multi-med-demo", found?.prescription?.id)
 
-        // Same doctor, same date, same medicines, DIFFERENT patient -> NOT duplicate!
+        // Different patient on same date/meds should not trigger duplicate warning.
         val differentPatient = sameAll.copy(patientName = "Mr. Kamal Silva")
         assertEquals(
             null,
             PrescriptionMatcher.findDuplicatePrescription(differentPatient, "2026-12-30", existing)
         )
 
-        // Same patient, same medicines, DIFFERENT date -> NOT duplicate!
+        // Different date should not trigger duplicate warning.
         assertEquals(
             null,
             PrescriptionMatcher.findDuplicatePrescription(sameAll, "2026.12.31", existing)
         )
 
-        // Same patient, same date, DIFFERENT medicines -> NOT duplicate!
+        // Different medicine list should not trigger duplicate warning.
         val differentMeds = sameAll.copy(
             lines = listOf(AiParsedLine(rawWrittenText = "Paracetamol 500mg", medicineName = "Paracetamol", strength = "500 mg"))
         )

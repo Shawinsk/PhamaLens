@@ -48,9 +48,7 @@ import com.pharmalens.app.ui.components.PharmaLensHeaderLogo
 import com.pharmalens.app.ui.components.StatusPill
 import com.pharmalens.app.ui.theme.PharmaColors
 
-/**
- * Primary counter workspace ("Prescription desk" - Brand Book pp. 6, 8, 9).
- */
+// Main counter home screen with prescription queue and quick scan actions.
 @Composable
 fun PrescriptionDeskScreen(
     prescriptions: List<PrescriptionWithLines>,
@@ -68,7 +66,6 @@ fun PrescriptionDeskScreen(
             .fillMaxSize()
             .background(PharmaColors.WarmOffWhite)
     ) {
-        // Approved Top Bar with Brand Signature
         Surface(
             color = PharmaColors.White,
             border = BorderStroke(1.dp, PharmaColors.LightSage)
@@ -124,7 +121,6 @@ fun PrescriptionDeskScreen(
                 )
             }
 
-            // Deep Teal Hero Card with Soft Lime focal CTA (Brand Book p. 6)
             item {
                 Surface(
                     shape = RoundedCornerShape(18.dp),
@@ -158,7 +154,6 @@ fun PrescriptionDeskScreen(
 
                         Spacer(modifier = Modifier.height(14.dp))
 
-                        // Reserve Soft Lime for the focal action that starts a review (Page 6)
                         Button(
                             onClick = onNewPrescription,
                             modifier = Modifier

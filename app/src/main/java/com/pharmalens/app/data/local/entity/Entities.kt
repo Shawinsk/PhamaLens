@@ -74,7 +74,7 @@ data class PrescriptionLineEntity(
     val reviewDecision: LineReviewDecision = LineReviewDecision.PENDING,
     val confirmedQuantity: Int = quantityRequested,
     val availableStrengthsCsv: String = "",
-    // Clinical dispensing table & Medicine Cover fields (Ceylon Pharma layout)
+    // Clinical table & bilingual cover fields
     val doseText: String = "",
     val direction: String = "",
     val duration: String = "",

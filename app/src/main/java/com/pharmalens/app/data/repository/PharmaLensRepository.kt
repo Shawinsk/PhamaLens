@@ -38,10 +38,7 @@ sealed interface PrescriptionIntakeResult {
     ) : PrescriptionIntakeResult
 }
 
-/**
- * Central repository coordinating local Room persistence, AI prescription reading,
- * duplicate detection (same patient + same date + same medicines), and pharmacy inventory.
- */
+// Coordinates Room storage, AI prescription intake, duplicate checks, and stock updates.
 class PharmaLensRepository(
     private val dao: PharmaLensDao,
     private val preferences: AppPreferences,

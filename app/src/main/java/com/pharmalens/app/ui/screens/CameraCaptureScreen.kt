@@ -84,10 +84,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.Executors
 
-/**
- * Prescription intake screen supporting CameraX live capture, gallery upload,
- * Gemini Live AI reading, and rich clinical manual entry fallback.
- */
+// Prescription intake screen: CameraX capture, gallery picker, AI OCR, and manual fallback.
 @Composable
 fun CameraCaptureScreen(
     scanState: AiScanState,
@@ -144,7 +141,6 @@ fun CameraCaptureScreen(
             .fillMaxSize()
             .background(PharmaColors.WarmOffWhite)
     ) {
-        // Header bar
         Surface(color = PharmaColors.White, border = BorderStroke(1.dp, PharmaColors.LightSage)) {
             Row(
                 modifier = Modifier
@@ -421,7 +417,7 @@ private fun CameraPreviewContent(
                             }
 
                             override fun onError(exception: ImageCaptureException) {
-                                // Ignore transient capture failure
+                                // Skip transient capture errors
                             }
                         }
                     )

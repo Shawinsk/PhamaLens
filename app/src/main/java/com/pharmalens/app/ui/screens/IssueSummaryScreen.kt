@@ -54,10 +54,7 @@ import com.pharmalens.app.ui.components.StatusPill
 import com.pharmalens.app.ui.theme.PharmaColors
 import com.pharmalens.app.util.PrescriptionMatcher
 
-/**
- * Second confirmation step: Issue summary + ordered Medicine Cover Labels.
- * Stock quantities are deducted ONLY when "Confirm issue" is pressed.
- */
+// Final confirmation screen before deducting stock and finalizing medicine covers.
 @Composable
 fun IssueSummaryScreen(
     rxWithLines: PrescriptionWithLines,
@@ -154,7 +151,6 @@ fun IssueSummaryScreen(
                 style = MaterialTheme.typography.bodyMedium
             )
 
-            // Stock deductions section
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = PharmaColors.White,
@@ -218,7 +214,6 @@ fun IssueSummaryScreen(
                 }
             }
 
-            // Held lines section
             if (calculation.heldSummaries.isNotEmpty()) {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
@@ -269,7 +264,6 @@ fun IssueSummaryScreen(
                 }
             }
 
-            // Ordered Medicine Cover Labels for each confirmed medicine
             if (orderedConfirmedLines.isNotEmpty()) {
                 Text(
                     text = "Medicine covers to write (${orderedConfirmedLines.size})",
@@ -294,7 +288,6 @@ fun IssueSummaryScreen(
             )
         }
 
-        // Final confirmation CTA
         Surface(color = PharmaColors.White, border = BorderStroke(1.dp, PharmaColors.LightSage)) {
             Column(
                 modifier = Modifier.padding(16.dp),

@@ -67,9 +67,7 @@ abstract class PharmaLensDatabase : RoomDatabase() {
     }
 }
 
-/**
- * Seed inventory & prescriptions including the Ceylon Pharma clinical example.
- */
+// Initial demo stock & prescriptions for offline counter walkthroughs.
 object BrandBookSeedData {
     fun initialInventory(): List<InventoryItemEntity> = listOf(
         InventoryItemEntity(

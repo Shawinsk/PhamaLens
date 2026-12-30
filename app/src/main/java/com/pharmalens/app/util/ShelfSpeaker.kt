@@ -4,10 +4,7 @@ import android.content.Context
 import android.speech.tts.TextToSpeech
 import java.util.Locale
 
-/**
- * Native Android Text-to-Speech wrapper for reading shelf locations aloud
- * (Brand Book p. 3: "Make each location easy to read aloud").
- */
+// Android Text-to-Speech helper for shelf location callouts.
 class ShelfSpeaker(context: Context) : TextToSpeech.OnInitListener {
     private val tts: TextToSpeech = TextToSpeech(context.applicationContext, this)
     private var isReady = false

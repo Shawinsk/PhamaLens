@@ -14,9 +14,7 @@ data class AppSettings(
     val isGeminiConfigured: Boolean get() = geminiApiKey.isNotBlank()
 }
 
-/**
- * Persists counter preferences and optional Live AI key locally on device.
- */
+// Local counter settings and optional user-entered Gemini key.
 class AppPreferences(context: Context) {
     private val prefs = context.getSharedPreferences("pharmalens_prefs", Context.MODE_PRIVATE)
 

@@ -2,19 +2,13 @@ package com.pharmalens.app.data.model
 
 import kotlinx.serialization.Serializable
 
-/**
- * Match status for a prescription line against pharmacy stock.
- * Mirrors Brand Book functional colour pairs (Page 7).
- */
+// Shelf match status for a prescription line.
 enum class LineMatchStatus(val label: String) {
     MATCHED("Pack matched"),
     UNCLEAR("Needs clarification"),
     OUT_OF_STOCK("Out of stock")
 }
 
-/**
- * Staff review decision for an individual prescription line.
- */
 enum class LineReviewDecision {
     PENDING,
     CONFIRMED,
@@ -71,10 +65,7 @@ data class HeldLineSummary(
     val reason: String
 )
 
-/**
- * Structured output returned by Live AI prescription reading (Gemini Vision)
- * or manual/demo prescription intake.
- */
+// Parsed prescription output from Gemini Vision or manual intake.
 @Serializable
 data class AiParsedPrescription(
     val patientName: String = "Walk-in Patient",

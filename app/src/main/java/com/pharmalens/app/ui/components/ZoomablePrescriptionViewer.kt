@@ -49,10 +49,7 @@ import coil3.compose.AsyncImage
 import com.pharmalens.app.ui.theme.PharmaColors
 import java.io.File
 
-/**
- * Displays the original written line or captured prescription photo above the
- * interpretation, with tap-to-enlarge & pinch-to-zoom inspection (Brand Book p. 10).
- */
+// Source prescription line/photo card with tap-to-zoom dialog.
 @Composable
 fun SourcePrescriptionCard(
     rawWrittenLine: String,

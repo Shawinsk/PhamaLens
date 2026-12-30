@@ -40,11 +40,7 @@ import com.pharmalens.app.data.model.LineMatchStatus
 import com.pharmalens.app.data.model.LineReviewDecision
 import com.pharmalens.app.ui.theme.PharmaColors
 
-/**
- * Approved PharmaLens master signature (Brand Book pp. 4-5):
- * P-shaped lens in Deep Teal framing a scored Soft Lime capsule,
- * paired with "PharmaLens" wordmark and "mobile app" subtitle.
- */
+// App header signature: P-lens mark + PharmaLens wordmark.
 @Composable
 fun PharmaLensHeaderLogo(
     modifier: Modifier = Modifier,
@@ -95,7 +91,7 @@ fun PharmaLensSymbol(
         val w = this.size.width
         val h = this.size.height
 
-        // P-stem and round bowl
+        // P outer shape
         val pPath = Path().apply {
             moveTo(w * 0.18f, h * 0.10f)
             lineTo(w * 0.56f, h * 0.10f)
@@ -108,7 +104,7 @@ fun PharmaLensSymbol(
         }
         drawPath(path = pPath, color = PharmaColors.DeepTeal)
 
-        // Lens aperture
+        // Lens cutout
         val cx = w * 0.54f
         val cy = h * 0.44f
         drawCircle(
@@ -117,7 +113,7 @@ fun PharmaLensSymbol(
             center = Offset(cx, cy)
         )
 
-        // Diagonal scored Soft Lime capsule
+        // Scored capsule inside the lens
         rotate(degrees = -45f, pivot = Offset(cx, cy)) {
             val capW = w * 0.24f
             val capH = h * 0.12f
@@ -182,11 +178,7 @@ fun MatchStatusPill(
     StatusPill(label = label, textColor = textColor, backgroundColor = bgColor)
 }
 
-/**
- * Plain-background pack identification card (Brand Book p. 10:
- * "Show the pharmacy's photo of the actual pack on a plain background.
- * Keep the printed name and strength legible.")
- */
+// Pack verification card showing drug name, strength, form, and batch.
 @Composable
 fun PackIdentificationCard(
     medicineName: String,
@@ -206,7 +198,6 @@ fun PackIdentificationCard(
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Printed pack illustration on plain white surface
         Box(
             modifier = Modifier
                 .size(width = 76.dp, height = 56.dp)

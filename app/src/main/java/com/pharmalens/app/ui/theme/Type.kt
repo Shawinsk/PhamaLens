@@ -6,13 +6,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-/**
- * Typography scale from PharmaLens Brand Book (Page 8):
- * - Display / Screen title: Serif Regular (29-38 sp)
- * - Section / Medicine name: Sans-serif Semibold (16-18 sp)
- * - Body / Form entry: Sans-serif Regular (15-16 sp)
- * - Metadata / Compact label: Sans-serif Regular or Semibold (12-13 sp)
- */
 val PharmaTypography = Typography(
     displaySmall = TextStyle(
         fontFamily = FontFamily.Serif,

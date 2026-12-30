@@ -135,11 +135,7 @@ interface PharmaLensDao {
     @Query("UPDATE issue_records SET syncedToRemote = 1 WHERE id = :recordId")
     suspend fun markIssueRecordSynced(recordId: String)
 
-    /**
-     * Atomically commits the final issue record and deducts stock quantities.
-     * Enforces Brand Book Principle 3 (Accountability): quantities are deducted
-     * only when "Confirm issue" is triggered.
-     */
+    // Deduct stock and save audit record atomically only when issue is confirmed.
     @Transaction
     suspend fun commitIssueAndDeductStock(
         prescriptionId: String,

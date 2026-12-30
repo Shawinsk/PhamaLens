@@ -34,9 +34,7 @@ import androidx.compose.ui.unit.sp
 import com.pharmalens.app.data.local.AppSettings
 import com.pharmalens.app.ui.theme.PharmaColors
 
-/**
- * Configuration modal for Pharmacist profile and optional Gemini Live AI reading.
- */
+// Counter profile and optional Gemini key modal.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsBottomSheet(

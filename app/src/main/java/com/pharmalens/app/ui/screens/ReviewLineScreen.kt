@@ -66,10 +66,7 @@ import com.pharmalens.app.ui.components.PrescriptionClinicalTableCard
 import com.pharmalens.app.ui.components.SourcePrescriptionCard
 import com.pharmalens.app.ui.theme.PharmaColors
 
-/**
- * Line-by-line review screen with ordered multi-medicine tracking,
- * Doctor/Clinical Table card (Image 1), and Medicine Cover Label card (Image 2).
- */
+// Line-by-line verification screen with clinical table, shelf lookup, and cover preview.
 @Composable
 fun ReviewLineScreen(
     rxWithLines: PrescriptionWithLines,
@@ -122,7 +119,6 @@ fun ReviewLineScreen(
             .fillMaxSize()
             .background(PharmaColors.WarmOffWhite)
     ) {
-        // Top navigation bar
         Surface(color = PharmaColors.White, border = BorderStroke(1.dp, PharmaColors.LightSage)) {
             Row(
                 modifier = Modifier
@@ -167,7 +163,6 @@ fun ReviewLineScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Header: "Review line" + "1 of N"
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -186,7 +181,6 @@ fun ReviewLineScreen(
                 )
             }
 
-            // Doctor & Ordered Multi-Medicine Queue Strip
             Surface(
                 shape = RoundedCornerShape(14.dp),
                 color = PharmaColors.DeepTeal
@@ -282,13 +276,11 @@ fun ReviewLineScreen(
                 }
             }
 
-            // 1. Source written line / captured image
             SourcePrescriptionCard(
                 rawWrittenLine = line.rawSampleText,
                 imagePath = rxWithLines.prescription.imageUri
             )
 
-            // 2. Image 1 Layout: Structured Clinical Prescription Table
             PrescriptionClinicalTableCard(
                 prescription = rxWithLines.prescription,
                 line = editableLine,
@@ -296,7 +288,6 @@ fun ReviewLineScreen(
                 quantity = quantity
             )
 
-            // 3. Shelf Match, Strength Verification & Stock Location Card
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = PharmaColors.White,
@@ -432,7 +423,6 @@ fun ReviewLineScreen(
                 }
             }
 
-            // 4. Quantity to issue stepper
             Surface(
                 shape = RoundedCornerShape(14.dp),
                 color = PharmaColors.White,
@@ -486,7 +476,6 @@ fun ReviewLineScreen(
                 }
             }
 
-            // 5. Image 2 Layout: Medicine Cover Preview (how to write on the dispensing cover)
             MedicineCoverPreviewCard(
                 prescription = rxWithLines.prescription,
                 line = editableLine,
@@ -496,7 +485,6 @@ fun ReviewLineScreen(
             )
         }
 
-        // Bottom Action Bar
         Surface(
             color = PharmaColors.White,
             border = BorderStroke(1.dp, PharmaColors.LightSage)

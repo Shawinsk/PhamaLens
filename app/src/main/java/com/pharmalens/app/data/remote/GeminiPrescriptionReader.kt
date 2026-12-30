@@ -21,11 +21,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.File
 import java.util.concurrent.TimeUnit
 
-/**
- * Live AI Prescription Reader powered by Gemini Vision API.
- * Extracts doctor details, patient metadata, and ALL medication lines in exact
- * top-to-bottom order along with clinical dispensing & medicine-cover schedule fields.
- */
+// Extracts ordered prescription lines and dosing fields via Gemini Vision.
 class GeminiPrescriptionReader(
     private val client: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(20, TimeUnit.SECONDS)
@@ -66,7 +62,7 @@ class GeminiPrescriptionReader(
             for (candidate in candidateModels) {
                 val url = "https://generativelanguage.googleapis.com/v1beta/models/$candidate:generateContent?key=$apiKey"
 
-                // Retry once on transient overload (503/429/5xx), then fall back to next model.
+                // Retry once on transient overload, then try the next fallback model.
                 for (attempt in 1..2) {
                     val request = Request.Builder()
                         .url(url)

@@ -63,9 +63,7 @@ import com.pharmalens.app.ui.components.StatusPill
 import com.pharmalens.app.ui.theme.PharmaColors
 import java.util.UUID
 
-/**
- * Shelf inventory, pharmacy medicine input/editing, & dispensing audit log screen.
- */
+// Shelf inventory manager and dispensing audit log.
 @Composable
 fun InventoryScreen(
     inventory: List<InventoryItemEntity>,

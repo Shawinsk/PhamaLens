@@ -41,10 +41,7 @@ sealed interface AiScanState {
     data class Error(val message: String) : AiScanState
 }
 
-/**
- * Shared ViewModel managing all PharmaLens screens, Room flows, TTS,
- * pharmacy inventory management, duplicate check, and AI intake.
- */
+// Shared state across counter screens (Room flows, TTS, inventory, and AI scan).
 class PharmaLensViewModel(application: Application) : AndroidViewModel(application) {
 
     private val preferences = AppPreferences(application)

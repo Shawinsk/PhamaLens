@@ -13,11 +13,7 @@ import com.pharmalens.app.data.model.StockDeduction
 import java.util.UUID
 import kotlin.math.roundToInt
 
-/**
- * Pure domain logic for matching parsed prescription lines against shelf inventory,
- * preserving exact prescription order, deriving medicine-cover schedule boxes,
- * and computing final stock deductions at issue confirmation time.
- */
+// Matches prescription lines to stock, derives cover schedules, and flags duplicates.
 object PrescriptionMatcher {
 
     fun matchParsedLines(
@@ -223,14 +219,12 @@ object PrescriptionMatcher {
         }
     }
 
-    /**
-     * Converts a dose like "1g" against "500 mg" -> "2", or "2 tablets" -> "2".
-     */
+    // Converts a dose like "1g" vs "500 mg" -> "2", or "2 tablets" -> "2".
     fun computeUnitsPerDose(doseText: String, strength: String): String {
         val cleanDose = doseText.trim().lowercase()
         if (cleanDose.isBlank()) return "1"
 
-        // Direct tablet/capsule count e.g. "2 tabs", "2", "1.5"
+        // Direct count e.g. "2 tabs", "1.5"
         val unitMatch = Regex("""^(\d+(?:\.\d+)?)\s*(?:tab|tabs|tablet|tablets|cap|caps|capsule|capsules|puff|puffs)?$""")
             .find(cleanDose)
         if (unitMatch != null) {
@@ -327,15 +321,7 @@ object PrescriptionMatcher {
         )
     }
 
-    /**
-     * Detects whether a newly scanned/entered prescription already exists in the database.
-     * Matches ONLY when ALL THREE match:
-     * 1) Same patient name
-     * 2) Same prescription date
-     * 3) Same set of medicines (name + strength)
-     * If the doctor gives the same medicines on the same date to a DIFFERENT patient,
-     * it is NOT treated as a duplicate.
-     */
+    // Flag as duplicate only if patient, date, and full medicine set all match.
     fun findDuplicatePrescription(
         parsed: AiParsedPrescription,
         resolvedDate: String,

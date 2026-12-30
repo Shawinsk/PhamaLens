@@ -47,11 +47,7 @@ private val CoverGreen = Color(0xFF1E6B43)
 private val CoverInk = Color(0xFF1B3A7A) // Classic pen-ink blue on green-printed cover
 private val CoverPaper = Color(0xFFFCFDF9)
 
-/**
- * Image 1 Layout: Structured green-lined clinical dispensing table
- * showing Doctor, Date, Age, Dosage Form, Drug Name, Strength, Dose,
- * Direction, Duration, Quantity, Meal Type, and Daily / EOD / SOS.
- */
+// Clinical table card showing prescriber info, dosing, and schedule flags.
 @Composable
 fun PrescriptionClinicalTableCard(
     prescription: PrescriptionEntity,
@@ -80,7 +76,6 @@ fun PrescriptionClinicalTableCard(
         border = BorderStroke(1.5.dp, CoverGreen)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            // Prescriber / Header strip
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -129,7 +124,6 @@ fun PrescriptionClinicalTableCard(
             ClinicalTableRow("Quantity", "$quantity ${line.unit}")
             ClinicalTableRow("Meal Type", line.mealType.ifBlank { "—" })
 
-            // D (Daily) | EOD (Every Other Day) | SOS (If necessary)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -155,7 +149,6 @@ fun PrescriptionClinicalTableCard(
                 )
             }
 
-            // SOS Reason + Category Flags
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -262,10 +255,7 @@ private fun ScheduleCell(
     }
 }
 
-/**
- * Image 2 Layout: Exact Sri Lankan bilingual Medicine Cover / Dispensing Envelope
- * preview showing how the pharmacist should label each medicine packet.
- */
+// Bilingual (English + Sinhala) dispensing cover preview for a medicine pack.
 @Composable
 fun MedicineCoverPreviewCard(
     prescription: PrescriptionEntity,
@@ -300,7 +290,6 @@ fun MedicineCoverPreviewCard(
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // Header strip
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -350,7 +339,6 @@ fun MedicineCoverPreviewCard(
                 }
             }
 
-            // Top section matching Image 2: Date, Patient Name, Drug Name on left; Tablets/Capsules/Qty on right
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -423,7 +411,6 @@ fun MedicineCoverPreviewCard(
 
             HorizontalDivider(color = CoverGreen, thickness = 1.2.dp)
 
-            // Middle 3-column grid: Morning/Afternoon/Evening/Night | Meal box | Daily/EOD/If Necessary
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -431,7 +418,6 @@ fun MedicineCoverPreviewCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Left column: Morning / Afternoon / Evening / Night
                 Column(
                     modifier = Modifier.weight(1.05f),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -442,7 +428,6 @@ fun MedicineCoverPreviewCard(
                     CoverTimeSlotRow("Night", "රාත්‍රී", line.nightDose)
                 }
 
-                // Center rounded meal box
                 MealTimingCoverBox(
                     mealType = line.mealType,
                     modifier = Modifier
@@ -450,7 +435,6 @@ fun MedicineCoverPreviewCard(
                         .fillMaxHeight()
                 )
 
-                // Right column: Daily / Every Other Day / If Necessary
                 Column(
                     modifier = Modifier.weight(1.1f),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -473,7 +457,6 @@ fun MedicineCoverPreviewCard(
                 }
             }
 
-            // Bottom row: At a time / බැගින්   Every / පැය [ ] Hour / වරක්
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
