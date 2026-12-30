@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/pharmalens-logo.svg" width="112" height="112" alt="PharmaLens Logo" />
+
 # PharmaLens
 
 **From Prescription to Shelf — Clinical Prescription Verification & Bilingual Medicine Cover Assistant**

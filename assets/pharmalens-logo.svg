@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="#F8FAF5" stroke="#DBE4DB" stroke-width="2.5"/>
+  <g transform="translate(6, 6)">
+    <!-- P stem and round bowl -->
+    <path d="M24,14 L60,14 C79,14 92,27 92,46 C92,65 79,78 60,78 L42,78 L42,94 L24,94 Z" fill="#073E38"/>
+    <!-- Lens aperture -->
+    <circle cx="58" cy="46" r="18" fill="#F8FAF5"/>
+    <!-- Diagonal scored Soft Lime capsule -->
+    <g transform="translate(58, 46) rotate(-45)">
+      <rect x="-15" y="-6.5" width="30" height="13" rx="6.5" fill="#C8EF9D"/>
+      <line x1="0" y1="-6.5" x2="0" y2="6.5" stroke="#073E38" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
